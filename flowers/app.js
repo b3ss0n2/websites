@@ -5,7 +5,7 @@ const unique = (i) => [...new Set(products.map((p) => p[i]))]
 main.innerHTML = `<div class="strip">Екатеринбург &nbsp; ${blossom} &nbsp; Доставка по городу каждый день</div>
 ${header(wordmark, { catalog: 'Букеты', custom: 'На заказ', delivery: 'Доставка' }, btn('Корзина (0)', 'cart'))}
 <div class="cover"><img src="0.webp" alt="Пионы"><div><small>КОЛЛЕКЦИЯ &nbsp; № 01</small><h1>Цветы<br><i>с чувством</i></h1><a class="cta" href="#catalog">Выбрать букет ${icons.down}</a></div><img src="4.webp" alt="Тюльпаны и ранункулюсы"></div>
-<section id="catalog"><h2>В цвету</h2>
+<section id="catalog"><h2>Коллекция букетов</h2>
 <div class="filters">${select('price', 'Стоимость', ['Все', ...limits.map((l) => 'До ' + rub(l))])}${select('event', 'Повод', ['Все', ...unique(3)])}${select('type', 'Категория', ['Все', ...unique(4)])}${btn('Сбросить', 'reset')}</div>
 <div class="grid" id="list"></div></section>
 <section class="split feature"><div><h2>Выбор недели</h2><p>Три популярных букета. Выберите любимый цветок, чтобы посмотреть размеры и добавить открытку.</p></div><div class="picks">${favorites.map(i=>btn(photo(i,products[i][2])+products[i][0],'product:'+i)).join('')}</div></section>
