@@ -128,6 +128,7 @@ section img {
   }
   .copy {
     padding: 32px 6vw;
+    text-align: center;
     width: 100%;
   }
   h1 {
@@ -135,10 +136,10 @@ section img {
     margin-top: 22px;
   }
   h1 i {
-    padding-left: 12vw;
+    padding-left: 0;
   }
   .copy p {
-    margin: 20px 0;
+    margin: 20px auto;
   }
   .intro img {
     height: 82vw;
