@@ -1,0 +1,201 @@
+.hero {
+  --image: url(hero.webp);
+  background:
+    linear-gradient(90deg, #09140edb, #09140e73 52%, transparent 85%),
+    linear-gradient(#10160ecc, transparent 35%, #10150c73),
+    var(--image) center/cover;
+  color: white;
+  min-height: clamp(690px, 91svh, 1050px);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad) 4vw;
+  position: relative;
+}
+header {
+  padding-inline: 0;
+  border-bottom: 1px solid #fff5;
+}
+header .cta,
+.slides button {
+  background: #ffffff0b;
+  border: 1px solid #fffa;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+header .cta {
+  padding: 14px 23px;
+}
+.intro {
+  margin: auto 0;
+  padding: 52px 0;
+}
+.intro span,
+.slides {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+h1 {
+  font-size: clamp(82px, 8.7vw, 156px);
+  line-height: 0.89;
+  margin: 30px 0 24px;
+  letter-spacing: -0.05em;
+}
+.intro p {
+  font-size: 19px;
+  margin: 0;
+}
+.slides {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(4vw + 144px);
+}
+.slides button {
+  padding: 0;
+  width: 48px;
+  height: 48px;
+  font: 24px Arial;
+}
+.slides span {
+  margin-right: 10px;
+  letter-spacing: 2px;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.15fr;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  align-items: center;
+}
+form label {
+  padding: 0 2vw;
+  color: #566051;
+  font-weight: 600;
+}
+form label + label {
+  border-left: 1px solid #ccc;
+}
+form input,
+form select {
+  border: 0;
+  padding: 0;
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+form input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+form button {
+  height: 68px;
+  border-radius: 13px;
+  font-size: 17px;
+}
+form button span {
+  font: 26px Arial;
+}
+img {
+  border-radius: 16px;
+}
+.row h2 {
+  margin: 0;
+}
+#cards {
+  margin-top: 32px;
+}
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .slides {
+    bottom: calc(4vw + 215px);
+  }
+  form label:nth-child(3) {
+    border: 0;
+  }
+}
+@media (max-width: 680px) {
+  .hero {
+    background-position: 66% center;
+    min-height: 94svh;
+    padding-bottom: 20px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  header .cta {
+    display: none;
+  }
+  .intro {
+    padding: 64px 0 28px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 14vw;
+  }
+  .slides {
+    position: static;
+    margin: 0 0 22px;
+    justify-content: end;
+  }
+  .slides button {
+    width: 40px;
+    height: 40px;
+  }
+  form {
+    padding: 14px;
+    gap: 14px 0;
+  }
+  form input,
+  form select {
+    font-size: 15px;
+  }
+  form label {
+    font-size: 12px;
+  }
+  form button {
+    font-size: 14px;
+    padding: 8px;
+    gap: 6px;
+    height: 54px;
+  }
+}
+@media (max-width: 370px) {
+  form {
+    padding: 9px;
+  }
+  form label {
+    padding: 0 4px;
+  }
+  form input {
+    font-size: 14px;
+  }
+  form button {
+    font-size: 13px;
+  }
+}
+#weekends {display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:680px) {
+  form input, form select {min-height:40px;margin-top:0}
+}
+.hero { isolation:isolate }
+.outgoing {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-size:inherit;
+  background-position:inherit;
+  pointer-events:none;
+}
+
+.scene {display:block;width:100%;border-radius:16px}
+
+#cards img, dialog img { aspect-ratio:1.51 }
+#cards [data-key="0"] img, dialog img[src="0.webp"] { object-position:50% 62% }
+#rest img { aspect-ratio:1.15; object-position:50% 70% }

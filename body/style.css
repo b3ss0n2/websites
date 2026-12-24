@@ -1,0 +1,163 @@
+:root {
+  --ink: #383b31;
+  --paper: #fbfaf6;
+  --accent: #515f44;
+  --title: manrope;
+}
+.brand {
+  font-weight: 600;
+  letter-spacing: -0.08em;
+}
+header button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid;
+}
+.intro {
+  margin: 0 3vw;
+  display: grid;
+  grid-template-columns: 49% 51%;
+  background: #e8e9db;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.intro img {
+  height: 100%;
+  min-height: 0;
+  max-height: 790px;
+  object-position: center;
+}
+.copy {
+  align-self: center;
+  padding: 4vw 0 4vw calc(var(--pad) - 2vw);
+}
+h1 {
+  font-size: min(7.7vw, 138px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.078em;
+  word-spacing: 0.12em;
+  margin: 3vw 0 12px;
+}
+h1 i {
+  font: italic 1.24em/0.83 forum;
+  color: #586744;
+  letter-spacing: -0.07em;
+  padding-left: 7vw;
+}
+.copy small {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+}
+.copy p {
+  margin: 2.5vw 0;
+}
+h2,
+h3 {
+  letter-spacing: -0.065em;
+  font-weight: 500;
+}
+h2 {
+  font-size: clamp(38px, 4vw, 70px);
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.5fr 1fr 160px;
+  gap: 12px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.lesson b {
+  font-size: 24px;
+}
+.lesson button {
+  padding: 12px;
+}
+section img {
+  border-radius: 24px;
+}
+#studio,
+#price {
+  background: #e8e9db;
+}
+#studio button {
+  margin: 18px 0;
+}
+.people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+}
+.people article {
+  display: block;
+}
+.people img {
+  float: left;
+  width: 42%;
+  margin-right: 6%;
+}
+#price .grid div {
+  background: var(--paper);
+  border-radius: 22px;
+  padding: 32px;
+}
+@media (max-width: 980px) {
+  .people {
+    grid-template-columns: 1fr;
+  }
+  .lesson {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+  .copy small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .brand svg {
+    width: 26px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+  }
+  .copy {
+    padding: 32px 6vw;
+    width: 100%;
+  }
+  h1 {
+    font-size: 14vw;
+    margin-top: 22px;
+  }
+  h1 i {
+    padding-left: 12vw;
+  }
+  .copy p {
+    margin: 20px 0;
+  }
+  .intro img {
+    height: 82vw;
+    object-position: top;
+  }
+  .lesson {
+    grid-template-columns: 1fr 2fr;
+  }
+  .lesson button {
+    grid-column: 1/-1;
+  }
+  .people article {
+    display: flex;
+  }
+  .people img {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro img { animation:settle 1.35s var(--ease-out); transform-origin:left center }
+}
+:root { --photo-ratio: 1 }
+
+.scene {display:block;width:100%;border-radius:24px}

@@ -1,0 +1,13 @@
+/dist/
+/snapshots/
+/photo-review/
+/photo-selection.html
+/context.md
+/.taste-skill/
+/.codex/
+/.agents/
+/.aws/
+*.zip
+node_modules/
+.env*
+.DS_Store

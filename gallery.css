@@ -1,0 +1,27 @@
+@font-face{font-family:Manrope;src:url(forest/manrope500.ttf)}
+@font-face{font-family:Forum;src:url(forest/forum400.ttf)}
+* {box-sizing:border-box}
+body {margin:0 auto;padding:5vw;max-width:1620px;background:#f6f5f0;color:#242920;font:16px/1.5 Manrope,sans-serif}
+h1 {font:normal clamp(40px,6vw,92px)/1 Forum,serif;letter-spacing:-.04em;margin:0 0 16px}
+footer {margin-top:4vw}
+section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw 2.5vw}
+a {display:block;text-decoration:none;color:inherit;text-wrap:pretty}
+img {width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 3px 16px #2c201012}
+strong {display:flex;justify-content:space-between;font:normal clamp(32px,3vw,54px) Forum,serif;margin:20px 0 6px}
+strong:after {content:'↗';font:24px system-ui}
+a:hover strong {color:#915432}
+a:first-child {grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:4vw}
+a:first-child strong {font-size:clamp(36px,4vw,70px)}
+@media(max-width:760px){
+ body {padding:36px 5vw}
+ section {grid-template-columns:1fr;gap:36px}
+ a:first-child {display:block}
+ footer {margin-top:28px}
+ strong {margin-top:14px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes enter { from { opacity:0; translate:0 12px } }
+  section { animation:enter .5s ease-out }
+  img { transition:translate .28s ease-out }
+  a:is(:hover,:focus-visible) img { translate:0 -4px }
+}

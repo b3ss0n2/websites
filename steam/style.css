@@ -1,0 +1,207 @@
+:root {
+  --ink: #ffebcf;
+  --paper: #1c1613;
+  --accent: #ebae75;
+  --on: #271609;
+  --title: prata;
+  --font: golostext;
+  --round: 2px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header button,
+article button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.brand {
+  letter-spacing: 0.08em;
+}
+.hero {
+  padding-block: 52px 74px;
+  gap: 2vw;
+  background: radial-gradient(ellipse at 68% 60%, #522e1d, transparent 58%);
+}
+h1 {
+  font-size: clamp(64px, 6.8vw, 118px);
+  line-height: 1.12;
+  margin: 38px 0 20px;
+}
+h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.arch {
+  position: relative;
+  padding: 10px;
+  border: 1px solid #e8ad745c;
+  border-radius: 50% 50% 0 0;
+}
+.arch img {
+  aspect-ratio: 1/1.06;
+  border-radius: inherit;
+}
+.arch span {
+  position: absolute;
+  bottom: 9%;
+  left: -55px;
+  background: var(--accent);
+  color: var(--on);
+  border-radius: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 138px;
+  height: 138px;
+  transform: rotate(-10deg);
+  font: 20px/1.4 prata;
+}
+small {
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-size: 12px;
+}
+h2 {
+  font-size: clamp(36px, 4vw, 70px);
+  margin-top: 24px;
+  line-height: 1.25;
+}
+.voucher {
+  padding: 10%;
+  font: 5vw prata;
+  background: linear-gradient(125deg, #92603e, #f8cd94, #ac6b48);
+  color: var(--paper);
+  outline: 1px solid;
+  outline-offset: -14px;
+}
+.voucher small {
+  color: inherit;
+  margin-top: 12%;
+}
+.voucher span {
+  float: right;
+}
+dialog {
+  border: 1px solid #936745;
+  border-radius: 6px;
+}
+@media (max-width: 680px) {
+  .hero {
+    position: relative;
+    display: block;
+    padding-block: 94px 48px;
+    background: #120a0499;
+  }
+  .arch {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    z-index: -1;
+  }
+  .arch img {
+    height: 100%;
+    border-radius: 0;
+  }
+  .arch span {
+    left: auto;
+    right: 6%;
+    bottom: 42%;
+    width: 92px;
+    height: 92px;
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 15vw;
+  }
+  .voucher {
+    font-size: 36px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+}
+@media (max-width: 680px) {
+  .hero {
+    background: linear-gradient(90deg, #120a04b8, #120a0444);
+  }
+  .arch span {
+    bottom: 38%;
+  }
+}
+@media (max-width:680px) {
+  .hero {isolation:isolate;background:#120a04}
+  .arch {z-index:-1}
+  .arch img {opacity:.4}
+  .arch span {bottom:auto;top:24px;width:78px;height:78px;font-size:12px}
+  .hero small {display:block;max-width:62%;color:var(--ink)}
+}
+@media (prefers-reduced-motion: no-preference) and (min-width:681px) {
+  .arch img { animation:fade-in .85s ease-out }
+  .arch span { animation:rise .52s var(--ease-out) .2s backwards }
+}
+
+.scene {display:block;width:100%;border-radius:0}
+
+#rooms img { aspect-ratio:1.51; object-position:50% 65% }
+
+/* Booking */
+dialog:has(.booking) {
+  width: min(800px, 95vw);
+  max-width: 95vw;
+  max-height: 96dvh;
+  padding: clamp(16px, 3vw, 32px);
+}
+dialog:has(.booking) h2 {
+  margin: 0 32px 22px 0;
+  font-size: clamp(24px, 5vw, 36px);
+}
+.booking, .booking-fields, .booking-total {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+.booking-fields {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.booking-fields > :first-child, .booking-total { grid-column: 1 / -1 }
+.booking-fields :is(input, select) {
+  height: 44px;
+  padding: 0 9px;
+  margin: 4px 0 0;
+  border-radius: 5px;
+}
+#slots { min-width: 0 }
+#slots p { margin: 0; color: var(--accent); font-size: 13px; line-height: 1.25 }
+.booking-extras > b { display: block; color: var(--accent); margin-bottom: 8px }
+.booking .extra { min-height: 48px; padding: 8px 0; line-height: 1.3 }
+.booking .extra input { flex: none }
+.booking-total { border-top: 1px solid var(--line); padding-top: 18px; align-items: center }
+.booking .bill { border: none; padding: 0; margin: 0; font-size: 14px }
+.booking .bill b { font-size: 21px }
+dialog .booking button:not(.close) { margin: 0; padding: 15px 8px }
+@media (max-width: 719px) {
+  dialog:has(.booking) { width: min(450px, 96vw); padding: 18px }
+  dialog:has(.booking) h2 { margin-bottom: 16px }
+  .booking { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .booking-fields { gap: 9px 12px }
+  .booking .extra { min-height: 42px; padding: 5px 0; gap: 7px }
+  .booking-extras > b { margin-bottom: 2px }
+  .booking-total { gap: 6px; padding-top: 12px }
+  .booking .bill { font-size: 12px }
+  .booking .bill b { font-size: 17px }
+}
+@media (max-height: 650px), (max-width: 370px) {
+  dialog:has(.booking) { padding: 12px }
+  dialog:has(.booking) h2 { font-size: 23px; margin-bottom: 10px }
+  dialog:has(.booking) .close { top: 3px; right: 6px }
+  .booking { row-gap: 9px }
+  .booking-fields { gap: 6px 9px }
+  .booking-fields :is(input, select) { height: 38px; margin-top: 1px; padding-inline: 5px }
+  .booking .extra { min-height: 36px; padding: 3px 0 }
+  .booking-total { padding-top: 8px }
+  dialog .booking button:not(.close) { padding: 12px 4px; font-size: 14px }
+}
