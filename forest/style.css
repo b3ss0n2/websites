@@ -94,9 +94,7 @@ form button {
   border-radius: 13px;
   font-size: 17px;
 }
-form button span {
-  font: 26px Arial;
-}
+form button .icon { width:1.25em; height:1.25em }
 img {
   border-radius: 16px;
 }

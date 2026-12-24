@@ -172,3 +172,6 @@ dialog .item button:not(.close) {
 
 #list article img { aspect-ratio:1 }
 #list [data-key="1"] img { object-position:50% 32% }
+.brand { gap:.06em }
+.brand .icon, footer h3 .icon { width:.78em; height:.78em }
+footer h3 .icon { margin-left:.06em; vertical-align:baseline }

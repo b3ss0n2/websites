@@ -20,6 +20,18 @@ const day = (d) =>
 const select = (id, label, list, v) =>
   `<label>${label}<select id="${id}">${list.map((x) => `<option ${v == x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`
 const photo = (i, alt) => `<img loading="lazy" src="${i}.webp" alt="${alt}">`
+// Paths inherit the foreground colour and never depend on the platform emoji font.
+const icon = (path, weight = 2) =>
+  `<svg class="icon" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`
+const icons = {
+  diagonal: icon('M5 19 19 5M6 5h13v13'),
+  right: icon('M3 12h18m-7-7 7 7-7 7'),
+  left: icon('M21 12H3m7-7-7 7 7 7'),
+  down: icon('M12 3v18m-7-7 7 7 7-7'),
+  menu: icon('M3 6h18M3 12h18M3 18h18'),
+  close: icon('M5 5l14 14M19 5 5 19'),
+  plus: icon('M4 12h16M12 4v16'),
+}
 const btn = (text, action, cl = '') =>
   `<button type="button" class="${cl}" data-do="${action}">${text}</button>`
 const actions = { close: () => dialog.close(), menu: () => modal('Меню', $('nav').innerHTML) }
@@ -42,13 +54,13 @@ const header = (logo, links, cta) =>
     .map(([id, t]) => `<a href="#${id}">${t}</a>`)
     .join(
       '',
-    )}</nav>${cta}<button class="menu" aria-label="Меню" data-do="menu">☰</button></header>`
+    )}</nav>${cta}<button class="menu" aria-label="Меню" data-do="menu">${icons.menu}</button></header>`
 const footer = (name, questions, location) =>
   `<section id="faq"><h2>Частые вопросы</h2>${questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section><footer id="contact"><h3>${name}</h3><p>${location}</p><small>Демо · Тестовые данные. Без отправки и оплаты.</small></footer>`
 function modal(title, content) {
   const previousTitle = dialog.open && $("#modalTitle").textContent
   dialog.onchange = null
-  dialog.innerHTML = `<button class="close" aria-label="Закрыть" data-do="close">×</button><h2 id="modalTitle">${title}</h2>${content}`
+  dialog.innerHTML = `<button class="close" aria-label="Закрыть" data-do="close">${icons.close}</button><h2 id="modalTitle">${title}</h2>${content}`
   if (!dialog.open) {
     const source = trigger?.getBoundingClientRect()
     dialog.showModal()

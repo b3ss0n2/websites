@@ -8,7 +8,7 @@ section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw 2.5v
 a {display:block;text-decoration:none;color:inherit;text-wrap:pretty}
 img {width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 3px 16px #2c201012}
 strong {display:flex;justify-content:space-between;font:normal clamp(32px,3vw,54px) Forum,serif;margin:20px 0 6px}
-strong:after {content:'↗';font:24px system-ui}
+strong svg {align-self:center;flex:none}
 a:hover strong {color:#915432}
 a:first-child {grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:4vw}
 a:first-child strong {font-size:clamp(36px,4vw,70px)}

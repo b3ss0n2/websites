@@ -448,3 +448,10 @@ section h2 { overflow-wrap:break-word }
     }
   }
 }
+
+.icon {
+  flex: none;
+  vertical-align: -0.13em;
+  pointer-events: none;
+}
+.menu .icon, .close .icon { display:block }

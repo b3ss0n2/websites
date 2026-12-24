@@ -16,7 +16,7 @@ main.innerHTML =
 <div class="intro"><div class="copy"><small>СТУДИЯ ДВИЖЕНИЯ &nbsp; / &nbsp; ЕКАТЕРИНБУРГ</small>
 <h1>Пилатес<br>в своём<br><i>ритме</i></h1>
 <p>Камерные группы до 6 человек.<br>Первое занятие — ${rub(plans[0][1])}.</p>
-<a class="cta" href="#schedule">Смотреть расписание &nbsp; ↓</a></div>
+<a class="cta" href="#schedule">Смотреть расписание ${icons.down}</a></div>
 <img src="0.webp" alt="Занятие на реформере"></div>
 <section id="schedule"><h2>Расписание</h2>
 <div class="filters">${select('day', 'День', days)}${select('course', 'Направление', ['Все направления', ...classes.map((x) => x[0])])}${select('coach', 'Тренер', ['Все тренеры', ...trainers.map((x) => x[0])])}</div>

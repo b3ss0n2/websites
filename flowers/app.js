@@ -1,18 +1,20 @@
+const blossom = icon('M12 2v20M2 12h20M5 5l14 14M19 5 5 19', 2.6)
+const wordmark = `лепеста${blossom}`
 const bag = []
 const unique = (i) => [...new Set(products.map((p) => p[i]))]
-main.innerHTML = `<div class="strip">Екатеринбург &nbsp; ✳ &nbsp; Доставка по городу каждый день</div>
-${header('лепеста✳', { catalog: 'Букеты', custom: 'На заказ', delivery: 'Доставка' }, btn('Корзина (0)', 'cart'))}
-<div class="cover"><img src="0.webp" alt="Пионы"><div><small>КОЛЛЕКЦИЯ &nbsp; № 01</small><h1>Цветы<br><i>с чувством</i></h1><a class="cta" href="#catalog">Выбрать букет &nbsp; ↓</a></div><img src="4.webp" alt="Тюльпаны и ранункулюсы"></div>
+main.innerHTML = `<div class="strip">Екатеринбург &nbsp; ${blossom} &nbsp; Доставка по городу каждый день</div>
+${header(wordmark, { catalog: 'Букеты', custom: 'На заказ', delivery: 'Доставка' }, btn('Корзина (0)', 'cart'))}
+<div class="cover"><img src="0.webp" alt="Пионы"><div><small>КОЛЛЕКЦИЯ &nbsp; № 01</small><h1>Цветы<br><i>с чувством</i></h1><a class="cta" href="#catalog">Выбрать букет ${icons.down}</a></div><img src="4.webp" alt="Тюльпаны и ранункулюсы"></div>
 <section id="catalog"><h2>В цвету</h2>
 <div class="filters">${select('price', 'Стоимость', ['Все', ...limits.map((l) => 'До ' + rub(l))])}${select('event', 'Повод', ['Все', ...unique(3)])}${select('type', 'Категория', ['Все', ...unique(4)])}${btn('Сбросить', 'reset')}</div>
 <div class="grid" id="list"></div></section>
 <section class="split feature"><div><h2>Выбор недели</h2><p>Три популярных букета. Выберите любимый цветок, чтобы посмотреть размеры и добавить открытку.</p></div><div class="picks">${favorites.map(i=>btn(photo(i,products[i][2])+products[i][0],'product:'+i)).join('')}</div></section>
 <section class="split"><div><h2>Под вашу вазу</h2><p>Размер указывает примерный диаметр букета по бутонам. Чтобы сравнить цены, выберите состав.</p>${select('compare','Букет',products.map(p=>p[0]))}</div><div id="sizeGuide" aria-live="polite"></div></section>
-<section id="custom"><small>Букет по вашему бюджету</small><h2>Доверьтесь флористу</h2><p>Вы выбираете сумму и оттенки. Мы соберём букет из сезонных цветов.</p>${btn('Подобрать состав ↗', 'custom')}</section>
+<section id="custom"><small>Букет по вашему бюджету</small><h2>Доверьтесь флористу</h2><p>Вы выбираете сумму и оттенки. Мы соберём букет из сезонных цветов.</p>${btn('Подобрать состав' + icons.diagonal, 'custom')}</section>
 <section class="split" id="delivery"><div><h2>Получить завтра</h2><p>Курьер по Екатеринбургу · ${rub(delivery)}<br>Самовывоз из студии · бесплатно</p><p>Пионовый переулок, 12</p></div><div><h3>Время на выбор</h3><p>${windows.join('<br>')}</p>${btn('Открыть корзину','cart')}</div></section>
 <section class="split feature"><div><picture class="scene">${photo(5,'Букет с белыми розами и ромашками')}</picture></div><div><h2>Первые минуты дома</h2><p>Освободите стебли от бумаги и уберите листья, которые окажутся под водой. Обновите срез на пару сантиметров и сразу поставьте букет в чистую прохладную воду.</p><p>На ночь выберите место подальше от фруктов и прямого тепла.</p></div></section>
 ${footer(
-  'лепеста✳',
+  wordmark,
   [
     [
       'Когда привезут букет?',
@@ -41,7 +43,7 @@ function catalog() {
           ($('#type').selectedIndex && c !== $('#type').value)
         )
           return ''
-        return `<article data-key="${i}"><button data-do="product:${i}">${photo(i, t)}${favorites.includes(i) ? '<small>Популярное</small>' : ''}<span class="row">${t}<b>от ${rub(p)} ＋</b></span></button></article>`
+        return `<article data-key="${i}"><button data-do="product:${i}">${photo(i, t)}${favorites.includes(i) ? '<small>Популярное</small>' : ''}<span class="row">${t}<b>от ${rub(p)} ${icons.plus}</b></span></button></article>`
       })
       .join('') || '<p>Совпадений нет. Измените фильтры или закажите букет по бюджету.</p>'
   )
@@ -136,7 +138,7 @@ function updateCart() {
   }
 actions.cart = () => {
   count()
-  if (!bag.length) return modal('Корзина пуста', '<a href="#catalog">Перейти к букетам →</a>')
+  if (!bag.length) return modal('Корзина пуста', `<a href="#catalog">Перейти к букетам ${icons.right}</a>`)
   modal(
     'Корзина',
     bag

@@ -1,3 +1,4 @@
+const steamMark = icon('M6 13C9 10 3 8 6 4M12 12C15 9 9 7 12 2M18 13C21 10 15 8 18 4M4 14C-3 21 27 21 20 14M3 18Q12 25 21 18', 1.4)
 main.innerHTML =
   header(
     'ЖАРЪ',
@@ -8,12 +9,12 @@ main.innerHTML =
 <section class="hero split"><div><small>ЕКАТЕРИНБУРГ &nbsp; / &nbsp; БАННЫЙ КЛУБ</small>
 <h1>Искусство<br><em>русской</em><br>бани</h1>
 <p>Приватные банные дома на дровах.<br>Для двоих и компаний до 10 человек.</p>
-${btn('Рассчитать стоимость &nbsp; ↗', 'reserve:0')}</div>
+${btn('Рассчитать стоимость' + icons.diagonal, 'reserve:0')}</div>
 <div class="arch"><img src="0.webp" alt="Каменка и деревянное ведро в парной"><span>от ${rub(rooms[0][2])}<br>за час</span></div></section>
-<section id="rooms"><small>ВЫБОР ПРОСТРАНСТВА</small><h2>Банные дома</h2><div class="grid">${rooms.map(([t, max, p, d], i) => `<article><picture class="scene">${photo(i + 1, t)}</picture><h3>${t}</h3>До ${max} гостей · ${rub(p)} / ч<p>${d}</p>${btn('Выбрать время ↗', 'reserve:' + i)}</article>`).join('')}</div></section>
+<section id="rooms"><small>ВЫБОР ПРОСТРАНСТВА</small><h2>Банные дома</h2><div class="grid">${rooms.map(([t, max, p, d], i) => `<article><picture class="scene">${photo(i + 1, t)}</picture><h3>${t}</h3>До ${max} гостей · ${rub(p)} / ч<p>${d}</p>${btn('Выбрать время' + icons.diagonal, 'reserve:' + i)}</article>`).join('')}</div></section>
 <section id="ritual" class="split"><div><small>ДОПОЛНИТЕЛЬНО</small><h2>Ритуалы</h2><p>Стоимость за сеанс для одного гостя, чан — для всей компании. Время ритуалов входит в аренду.</p></div><div>${rituals.map(([t, p]) => `<p class="row">${t}<b>${rub(p)}</b></p>`).join('')}</div></section>
 <section class="feature split"><div><h2>Готовые сеансы</h2><p>Начните с одного из вариантов. Время и услуги можно изменить при бронировании.</p></div><div>${packages.map(([title,r,n,h,x],i)=>`<details><summary>${title} · ${rub(rooms[r][2]*h+rituals[x][1])}</summary><p>${rooms[r][0]} · Гостей — ${n} · ${h} ч<br>${rituals[x][0]}</p>${btn('Проверить время','bundle:'+i)}</details>`).join('')}</div></section>
-<section id="gift" class="split"><div class="voucher">ЖАРЪ <span>♨</span><small>ПОДАРОЧНЫЙ СЕРТИФИКАТ</small></div><div><h2>Подарите тепло</h2><p>Электронный сертификат на аренду или ритуалы. Действует год.</p>${btn('Выбрать номинал', 'gift')}</div></section>
+<section id="gift" class="split"><div class="voucher">ЖАРЪ <span>${steamMark}</span><small>ПОДАРОЧНЫЙ СЕРТИФИКАТ</small></div><div><h2>Подарите тепло</h2><p>Электронный сертификат на аренду или ритуалы. Действует год.</p>${btn('Выбрать номинал', 'gift')}</div></section>
 <section class="split"><h2>Входит в аренду</h2><div><p>Банный дом и терраса на время сеанса остаются только за вашей компанией. К приезду затопим печь, заварим травяной чай и подготовим по комплекту белья для каждого гостя.</p><p>Цена за дом фиксированная в пределах его вместимости.</p></div></section>
 <section class="feature split" id="rules"><h2>Перед визитом</h2><div><p>Приходите за 10 минут до начала. Оставьте обувь в прихожей и переоденьтесь в чистые тапочки.</p><p>На переодевание и душ оставьте последние 15 минут аренды. Последний сеанс заканчивается в 22:00.</p>${btn('Выбрать сеанс','reserve:0')}</div></section>
 ${footer(

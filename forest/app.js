@@ -19,12 +19,12 @@ const firstOffset = firstStay === null ? 1 : (firstStay - Date.parse(date())) / 
 const field = (id, label, i) =>
   `<label>${label}<input required type="date" id="${id}" min="${date()}" max="${date(365)}" value="${date(i)}"></label>`
 main.innerHTML = `<div class="hero">
-${header(tree + 'Тихолесье', { houses: 'Домики', rest: 'Чем заняться', faq: 'Вопросы', contact: 'Как добраться' }, '<a href="#search" class="cta">Выбрать даты ↗</a>')}
+${header(tree + 'Тихолесье', { houses: 'Домики', rest: 'Чем заняться', faq: 'Вопросы', contact: 'Как добраться' }, `<a href="#search" class="cta">Выбрать даты ${icons.diagonal}</a>`)}
 <div class="intro"><span><svg width="18" height="20" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 22S2 14 2 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="10" cy="9" r="3"/></svg> Урал · 60 км от Екатеринбурга</span>
 <h1>Глэмпинг<br>у тихого озера</h1>
 <p>Три домика среди сосен, горячий чан<br>и свой выход к воде</p></div>
-<div class="slides"><span id="counter">01 / 04</span><button aria-label="Предыдущий кадр" data-do="slide:-1">←</button><button aria-label="Следующий кадр" data-do="slide:1">→</button></div>
-<form id="search">${field('arrival', 'Заезд', firstOffset)}${field('departure', 'Выезд', firstOffset + 2)}${select('guests', 'Гости', ['1 гость', '2 гостя', '3 гостя', '4 гостя', '5 гостей', '6 гостей'], '2 гостя')}<button>Найти домик <span>→</span></button></form></div>
+<div class="slides"><span id="counter">01 / 04</span><button aria-label="Предыдущий кадр" data-do="slide:-1">${icons.left}</button><button aria-label="Следующий кадр" data-do="slide:1">${icons.right}</button></div>
+<form id="search">${field('arrival', 'Заезд', firstOffset)}${field('departure', 'Выезд', firstOffset + 2)}${select('guests', 'Гости', ['1 гость', '2 гостя', '3 гостя', '4 гостя', '5 гостей', '6 гостей'], '2 гостя')}<button>Найти домик ${icons.right}</button></form></div>
 <section id="houses"><div class="row"><h2>Наши домики</h2></div><p id="result" aria-live="polite"></p><div class="grid" id="cards"></div></section>
 <section class="feature split"><div><h2>Выходные у воды</h2><p>Две ночи с пятницы по воскресенье для двоих. Выберите заезд, чтобы сравнить свободные дома и цены.</p></div><div id="weekends"></div></section>
 <section class="split" id="rest"><picture class="scene">${photo(3, 'Чан на террасе у леса')}</picture><div><h2>Время для себя</h2><p>Днём исследуйте лесные тропы, а к закату попросите растопить чан. Добавьте услуги при выборе домика.</p>${services.map(([t, p]) => `<p class="row">${t}<b>${rub(p)}</b></p>`).join('')}</div></section>
