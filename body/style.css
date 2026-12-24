@@ -24,8 +24,12 @@ header button {
 .intro img {
   height: 100%;
   min-height: 0;
-  max-height: 790px;
   object-position: center;
+}
+@media (min-width: 681px) {
+  /* Let the copy grow past the preferred photo height on wide screens. */
+  .intro { min-height: min(48vw, 790px) }
+  .intro img { contain: size }
 }
 .copy {
   align-self: center;
