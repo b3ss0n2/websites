@@ -1,6 +1,6 @@
 body {max-width:1512px;font-size:clamp(16px,1.26vw,19px);line-height:1.55}
 main {display:block}
-header {display:flex;padding-block:4vw 0}
+header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:4vw 0}
 a {color:#265240;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover {text-decoration-thickness:2px}
 header a,.contents a,footer a {display:inline-flex;align-items:center;min-height:44px}

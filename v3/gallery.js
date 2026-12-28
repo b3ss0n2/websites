@@ -21,7 +21,7 @@ projects.forEach(([id,name,industry],i)=>{
   button.innerHTML=`<span>${name}</span><small>${industry}</small>`
   button.onclick=()=>{
     showProject(i)
-    location.replace('#'+id)
+    location.replace(new URL('#'+id, location.href))
   }
   get('projects').append(button)
 })

@@ -98,13 +98,16 @@ for (const version of ['', 'v2/', 'v3/']) {
     continue
   }
   writeFileSync(
-    root + 'index.html',
+    root + (version ? 'index.html' : 'original.html'),
     html(
       'Пять историй',
       'Сайты для малого бизнеса',
       `<style>${read('gallery.css')}</style><body><main><h1>${version ? 'Пять форматов для бизнеса' : 'Сайты для малого бизнеса'}</h1>
-      <a style="margin:0 0 32px;text-decoration:underline;text-underline-offset:5px" href="${version ? '../' : 'v2/'}index.html">${version ? 'К исходным сайтам' : 'Новые версии пяти сайтов'}</a>
+      <a style="margin:0 0 32px;text-decoration:underline;text-underline-offset:5px" href="${version ? '../original.html' : 'v2/index.html'}">${version ? 'К исходным сайтам' : 'Новые версии пяти сайтов'}</a>
       <section>${links}</section></main><footer><small>Демо · Тестовые данные. Без отправки и оплаты.</small></footer></body>`,
     ),
   )
 }
+
+// Keep existing site URLs while serving the current gallery at the portfolio root.
+writeFileSync('dist/index.html', read('v3/index.html').replace('<head>', '<head>\n  <base href="v3/">'))

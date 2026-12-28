@@ -113,11 +113,20 @@ async function checkMotion(browser, width) {
         await check()
         await close()
       }
-      await go('index')
-      await click('#projects button:nth-child(3)')
-      assert.equal(await p.getAttribute('#go','href'),'flowers/index.html')
-      await click('.comparison')
-      await check()
+      for (const file of ['dist/index.html', 'dist/v3/index.html']) {
+        const url = pathToFileURL(file).href
+        await p.goto(url)
+        await check()
+        assert.equal(await p.title(), 'Сайты для малого бизнеса')
+        assert.doesNotMatch(await p.innerText('body'), /V[123]|сравнить|версия/i)
+        assert.equal(await p.locator('#projects button').count(), 5)
+        await click('#projects button:nth-child(3)')
+        assert.equal(p.url(), url + '#flowers')
+        await p.locator('#open img').evaluate(img => img.decode())
+        for (const link of ['#go', '#open'])
+          assert.equal(await p.locator(link).evaluate(a => a.href), pathToFileURL('dist/v3/flowers/index.html').href)
+      }
+      await go('changes')
       assert.equal(await p.locator('.pair .desktop:visible').count(),10)
       await click('#phone')
       assert.equal(await p.locator('.pair .phone:visible').count(),10)
