@@ -28,7 +28,8 @@ form button {font-size:18px;min-height:72px}
 #contact {padding-bottom:0}
 #contact a {text-decoration:underline;text-underline-offset:5px}
 footer small {margin-top:0}
-.seasons {padding-top:0}
+.property,.seasons,.weekend {background:#e6eadf}
+.seasons {padding-block:clamp(46px,5vw,88px)}
 .season-row {display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:10px;border-bottom:1px solid var(--line);padding-block:14px}
 .season-row span:not(:first-child) {text-align:right}
 .seasons p {margin-bottom:4px}
@@ -57,14 +58,14 @@ dialog:has(.enlarged) h2 {position:absolute;bottom:0;left:0;padding:12px 20px;ma
 .gallery div {display:flex;position:absolute;bottom:12px;left:12px;background:var(--paper);padding:3px;border-radius:9px}
 .gallery button {font-size:14px;min-width:84px;font-weight:600;background:none;color:var(--ink);padding:8px}
 .gallery button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
-.weekend {text-align:center;background:#e6eadf}
+.weekend {text-align:center}
 .weekend p {margin:0 auto 28px}
 #weekends {display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 #weekends button {background:transparent;color:inherit;border:1px solid var(--accent)}
 #weekends button:enabled:hover {background:var(--ink);color:var(--paper)}
 #rest img {aspect-ratio:1.2;object-position:center 73%;border-radius:8px}
 .rate,.pay {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
-#faq {padding-top:0;align-items:start}
+#faq {align-items:start}
 dialog {border-radius:12px}
 dialog h3 {font-size:26px;margin:18px 0 4px}
 dialog:has(.pay) {padding-bottom:0}
