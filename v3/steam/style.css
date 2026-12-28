@@ -1,0 +1,91 @@
+:root {
+  --ink: #ffebcf;
+  --paper: #17110e;
+  --accent: #f2b77f;
+  --on: #271609;
+  --title: prata;
+  --font: golostext;
+  --round: 2px;
+}
+
+.hero {display:flex;flex-direction:column;min-height:clamp(632px,92svh,990px);
+  background:linear-gradient(180deg,#100b08ae,transparent 28%,transparent 65%,#130d0bea),
+  linear-gradient(90deg,#10090091,transparent 74%),url(hero.webp) center/cover}
+header button:not(.menu),.times button,.package button {color:inherit;border:1px solid #e8bb9070;background:none}
+header button:not(.menu) {border-color:var(--accent);background:#170d07ac;padding-block:12px}
+.brand {font-size:42px;letter-spacing:.04em}
+.intro {padding:56px var(--pad);margin:auto 0}
+h1 {font-size:clamp(72px,7.6vw,148px);line-height:1.13;margin-bottom:0}
+.intro p {font-size:clamp(18px,1.42vw,25px);margin:24px 0 34px}
+.intro button {padding:20px 34px;font-size:17px}
+.address {padding:24px var(--pad);display:flex;justify-content:space-between;font-size:16px}
+h2 {font-size:clamp(34px,4.6vw,86px);line-height:1.26}
+h3 {font-size:clamp(24px,2.1vw,36px);line-height:1.35}
+.houses {display:grid;grid-template-columns:30% 1fr;gap:6vw}
+#roomList button {display:block;text-align:left;background:none;color:inherit;width:100%;padding:2vw 0;font-weight:400;border-bottom:1px solid var(--line)}
+#roomList span {display:block;font:clamp(26px,3vw,60px) prata;margin-bottom:8px}
+#roomList [aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+#tour {display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:18px}
+#tour img {grid-column:1/-1;aspect-ratio:1.69}
+#tour p,#tour button,.package p,.package h3 {margin:0}
+.stays {padding-top:0}
+.package {display:grid;grid-template-columns:1fr 1.4fr auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding:26px 0}
+.package button {min-width:216px}
+#calculator {background:#302119}
+.booking,.booking-total,.booking-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw;align-content:start}
+.booking-fields {gap:6px 12px}
+.booking-fields :is(input,select) {border-radius:3px;height:50px;color-scheme:dark}
+.booking-fields label {font-size:16px}
+#slots,.booking-total {grid-column:1/-1}
+.times {display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.times button {flex:1;padding:8px 12px}
+.times button[aria-pressed=true] {color:var(--paper);background:var(--accent)}
+.package button:hover {color:var(--paper);background:var(--accent)}
+#slots [role=alert] {color:var(--accent)}
+.booking-extras h3 {margin:0}
+.booking-extras .extra {border-top:1px solid var(--line);font-size:16px;padding:15px 0}
+.extra input {flex:none}
+.people-count {display:grid;grid-template-rows:1fr;transition:grid-template-rows .21s,opacity .18s}
+.people-count[inert] {grid-template-rows:0fr;opacity:0}
+.people-count label {min-height:0;overflow:hidden;display:flex;justify-content:space-between;align-items:center}
+.people-count select {width:80px;margin:6px 5px 14px;flex:none;color-scheme:dark}
+.booking-total {margin-top:32px;border-top:1px solid var(--line);padding-top:24px;align-items:center}
+.booking-total .bill {border:0;margin:0;padding:0}
+.booking-total .bill b {font:clamp(27px,3vw,52px)/1.6 prata;color:var(--accent)}
+#ritual img {aspect-ratio:1.2}
+#gift {padding-top:0}
+.voucher {padding:10%;font:clamp(36px,5.4vw,82px) prata;background:#bd824e;color:#211307;outline:1px solid currentColor;outline-offset:-14px}
+.voucher span {display:block;margin-top:18%;font:16px golostext}
+.voucher svg {float:right}
+#rules {background:#261a13;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+#rules h3 {margin:0 0 8px}
+#rules p {margin:0 0 28px}
+footer {display:grid;grid-template-columns:1fr auto;gap:12px}
+footer small {grid-column:1/-1}
+dialog {border:1px solid #936745;border-radius:4px}
+@media(max-width:850px){
+  .booking,.booking-total {grid-template-columns:1fr;gap:20px}
+  .package {grid-template-columns:1fr auto}
+  .package p {grid-row:2}
+  .package button {grid-area:1/2/3/3}
+}
+@media(max-width:680px){
+  .brand {font-size:26px}
+  .hero {min-height:clamp(555px,85svh,860px);background-position:0 0,0 0,66% center;
+    background-image:linear-gradient(#130b08bd,transparent 25%,#11090573 45%,#130d0bf2),linear-gradient(90deg,#11060352,transparent),url(hero.webp)}
+  .intro {margin:auto 0 0;padding:56px var(--pad) 30px}
+  h1 {font-size:11.5vw}
+  .intro p {font-size:16px}
+  .address {display:block;font-size:14px;padding-top:12px}
+  .address span {display:block}
+  #rules,.houses,.package,#tour,footer {grid-template-columns:1fr}
+  .package button {grid-area:auto}
+  #roomList {display:flex;gap:8px}
+  #roomList button {font-size:12px;line-height:1.55;padding-bottom:12px;text-wrap:balance}
+  #roomList span {font-size:6vw}
+  #calculator .extra {font-size:14px}
+  #calculator button {padding-inline:10px}
+  #calculator input {padding:6px}
+  h2 {font-size:9.2vw}
+  .times button {min-width:25%}
+}

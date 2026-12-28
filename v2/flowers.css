@@ -1,0 +1,14 @@
+#bouquet[hidden],main:has(#bouquet:not([hidden])) > :is(.cover,section:not(#bouquet)){display:none}
+#bouquet {padding-block:3vw;background:#f9e9e9}
+#bouquet img {aspect-ratio:1;max-height:72vh}
+#bouquet h1 {font-size:clamp(38px,5vw,86px)}
+#bouquet a {text-decoration:underline;text-underline-offset:5px}
+#bouquet button {width:100%;margin-block:12px}
+#bouquet select {background:var(--paper)}
+#bouquet #vase {font-size:14px}
+@media(max-width:680px){
+  #bouquet img {height:35svh;object-fit:contain}
+  #bouquet {padding-bottom:32px}
+}
+#bouquet h1:focus {outline:none}
+#bouquet h1 {overflow-wrap:anywhere}

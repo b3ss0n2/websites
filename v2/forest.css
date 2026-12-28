@@ -1,0 +1,9 @@
+.inside header {background:var(--ink);color:white;padding-inline:var(--pad)}
+.inside h1 {margin:24px 0;font-size:clamp(54px,7vw,110px)}
+.inside #houses {background:#e7ebdf;padding-block:42px}
+.inside #cards {display:block}
+.inside #cards button {width:auto}
+.inside #houses h2 {font-size:clamp(35px,4vw,60px)}
+.inside .split img {aspect-ratio:1.35}
+#cards h3 a,.inside .back {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+#cards article>a {width:100%}

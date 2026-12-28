@@ -1,0 +1,11 @@
+#calculator {background:#302119}
+#calculator .booking {column-gap:6vw}
+#calculator .booking-fields {align-content:start}
+#calculator .booking-total {grid-column:1/-1}
+#calculator .bill {font-size:16px}
+#calculator .bill b {font:clamp(23px,3vw,44px) prata;color:var(--accent);line-height:1.75}
+#calculator label[hidden] {display:none}
+#calculator .extra + label:not(.extra,[hidden]) {display:flex;align-items:center;justify-content:space-between}
+#calculator .extra + label select {width:80px;margin:0;padding:6px}
+@media(max-width:500px){#calculator .booking-total{grid-template-columns:1fr}}
+#calculator input[type=date] {color-scheme:dark}

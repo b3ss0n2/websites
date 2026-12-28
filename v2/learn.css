@@ -1,0 +1,7 @@
+.programs .cta {margin-top:auto;background:var(--ink);width:100%;padding-inline:6px}
+.curriculum .copy a {text-decoration:underline;text-underline-offset:5px}
+.plan {padding:clamp(16px,3vw,48px);background:white;border-radius:24px}
+.plan h3 {margin-top:0}
+.plan p {border-top:1px solid var(--line);margin:0;padding:12px 0}
+.plan small {color:var(--accent)}
+@media(max-width:680px){.hero.curriculum{display:grid;grid-template-columns:1fr;gap:26px}.plan{width:100%}}

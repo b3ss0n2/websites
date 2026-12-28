@@ -1,0 +1,10 @@
+#week {display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+#week button {display:block;border-radius:16px;background:#e8e9db;color:var(--ink);padding:16px 3px}
+#week button[aria-pressed=true] {background:var(--accent);color:white}
+#week small {font-weight:500;margin-top:6px}
+#schedule label:has(#day) {display:none}
+@media(max-width:850px){#week{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){#week{gap:4px}#week button{font-size:12px;padding:12px 0}#week small{font-size:10px}}
+#week button[data-do=reset] {background:transparent;border:1px solid var(--line)}
+@media(min-width:851px){#week{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:480px){#schedule .filters label {flex-basis:100%}}
