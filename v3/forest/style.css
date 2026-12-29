@@ -1,4 +1,8 @@
 :root {--paper:#f7f6ed;--ink:#172e24;--accent:#214834;--round:7px}
+@media (max-width:980px), (any-pointer:coarse) {
+  html {overscroll-behavior-x:none}
+  main {overflow-x:clip;touch-action:pan-y pinch-zoom}
+}
 .hero {
   --image:url(hero.webp);
   position:relative;isolation:isolate;color:white;display:flex;flex-direction:column;

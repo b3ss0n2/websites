@@ -206,6 +206,13 @@ async function checkMotion(browser, width) {
       await go('forest/index')
       assert.equal(await p.inputValue('#arrival-text'), '12.01.2027')
       if (width < 740) {
+        await p.fill('#departure-text','')
+        await p.evaluate(() => window.scrollBy(100, 0))
+        assert.deepEqual(await p.evaluate(() => [
+          window.scrollX, document.documentElement.scrollWidth,
+          getComputedStyle(document.documentElement).overscrollBehaviorX,
+          getComputedStyle(document.querySelector('main')).touchAction
+        ]), [0, width, 'none', 'pan-y pinch-zoom'])
         await p.fill('#arrival','2027-01-01')
         await p.fill('#departure','2027-01-08')
         const fields = p.locator('#search .date-text')
