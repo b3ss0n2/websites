@@ -4,6 +4,7 @@ const gradeIndex = Number(document.body.dataset.page)
 const curriculum = Number.isInteger(gradeIndex)
 const subjectsInUrl = new URLSearchParams(location.search).get('subject')
 const subjectIndex = subjectsInUrl==='1'?1:0
+const trialSlots = trial.map((slot,i)=>btn(slot,'startAt:'+i)).join('')
 const syllabus = [
   ['Доли и проценты|Линейные уравнения|Углы и треугольники|Задачи из жизни',
    'Корни слов|Приставки|Основа предложения|Краткое изложение'],
@@ -74,9 +75,9 @@ main.innerHTML = header(star+'разбор',{courses:'Программы',price:
 </section>
 <section id="trial"><h2>Бесплатный урок</h2>
   <p>Выберите удобные полчаса. Время московское.</p>
-  <div>${trial.map((slot,i)=>btn(slot,'startAt:'+i)).join('')}</div>
+  <div>${trialSlots}</div>
 </section>
-<footer id="contact">Онлайн по всей России · <a href="#trial">Выбрать время урока</a>${demo}</footer>`
+<footer id="contact">Онлайн по всей России · ${btn('Выбрать время урока','chooseTime','text-link')}${demo}</footer>`
 
 function syncTopic(){
   const s=$('#topic').selectedIndex
@@ -110,12 +111,15 @@ actions.teacher=i=>{
   actions.quiz()
 }
 let answers, format = 0, trialTime = 0
+actions.chooseTime = () => {
+  modal('Выберите время урока', '<p>Бесплатно · 30 минут. Время московское.</p>'+trialSlots)
+}
 actions.startAt = i=>{
   actions.quiz()
   trialTime=i
 }
 actions.quiz = (i = NaN) => {
-  const previous = dialog.open ? answers : null
+  const previous = Number.isInteger(i) ? answers : null
   if (!previous) { format=0; trialTime=0 }
   modal(
     'Подбор курса',

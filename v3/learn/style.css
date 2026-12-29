@@ -66,7 +66,7 @@ h1 svg {position:absolute;width:100%;left:0;bottom:-.15em;color:var(--yellow)}
 footer {background:var(--ink);color:var(--paper)}
 #trial div {display:flex;flex-wrap:wrap;gap:12px}
 #trial h2 {margin-bottom:16px}
-#trial button {background:var(--yellow);color:var(--ink)}
+#trial button,dialog button[data-do^="startAt:"] {background:var(--yellow);color:var(--ink)}
 @media(max-width:600px){#trial button {width:100%}}
 .plan p {margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:18px}
 .plan small {color:var(--accent)}

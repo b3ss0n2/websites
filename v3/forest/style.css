@@ -105,7 +105,9 @@ dialog #dates button:disabled {background:none}
   form {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;padding:12px}
   form > :is(label,.date-field) {padding:0 6px;font-size:13px}
   form > label:last-of-type {border:0}
-  form input,form select {font-size:15px}
+  form select {font-size:16px}
+  #search .date-text {font-size:16px;min-height:44px;padding-right:36px;text-align:left}
+  #search .date-picker {width:36px}
   form button {min-height:56px;padding:8px 2px;font-size:15px}
   #cards {grid-template-columns:1fr}
   #weekends button {flex:1 1 43%;padding:12px 4px}
@@ -121,6 +123,5 @@ dialog #dates button:disabled {background:none}
   .brand svg {width:19px}
   form {padding:8px}
   form > :is(label,.date-field) {padding:0 3px}
-  form input {font-size:13px}
   #dates small {font-size:10px}
 }

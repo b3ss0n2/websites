@@ -1,4 +1,5 @@
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 const sites = {
   forest: ['Тихолесье', 'Глэмпинг у озера на Урале. Выберите домик и даты отдыха', 'forum manrope'],
   steam: [
@@ -70,27 +71,22 @@ for (const version of ['', 'v2/', 'v3/']) {
     if (third) css += thumbnailStyles(id)
     if (version === 'v2/') styles.push('v2/' + id + '.css')
     if (hasDates) styles.push('date-fields.css')
-    writeFileSync(dir + 'style.css', css + read('base.css') + styles.map(read).join(''))
+    css += read('base.css') + styles.map(read).join('')
+    writeFileSync(dir + 'style.css', css)
     const scripts = [id + '/data.js']
     if (hasDates) scripts.push('date-fields.js')
     if (third) scripts.push('v3/shared.js')
     scripts.push(version === 'v2/' ? 'v2/' + id + '.js' : source + '/app.js')
-    writeFileSync(
-      dir + 'app.js',
-      [read('base.js') + '\n' + read(third ? 'v3/motion.js' : 'motion.js'), ...scripts.map(read)].join('\n;\n'),
-    )
-    writeFileSync(
-      dir + 'index.html',
-      html(
-        name,
-        desc,
-        '<link rel="stylesheet" href="style.css"><body><main id="top"></main><dialog aria-labelledby="modalTitle"></dialog><script src="app.js"></script></body>',
-      ),
-    )
+    const js = [read('base.js') + '\n' + read(third ? 'v3/motion.js' : 'motion.js'), ...scripts.map(read)].join('\n;\n')
+    writeFileSync(dir + 'app.js', js)
+    // Keep cached scripts and styles in sync when a form's markup changes.
+    const revision = createHash('sha256').update(css).update(js).digest('hex').slice(0, 12)
+    const siteBody = (attrs = '') =>
+      `<link rel="stylesheet" href="style.css?v=${revision}"><body${attrs}><main id="top"></main><dialog aria-labelledby="modalTitle"></dialog><script src="app.js?v=${revision}"></script></body>`
+    writeFileSync(dir + 'index.html', html(name, desc, siteBody()))
     if (version) {
       for (const [index, title] of (pages[id] || []).entries()) {
-        writeFileSync(dir + id + '-' + index + '.html', html(name, title,
-          `<link rel="stylesheet" href="style.css"><body data-page="${index}"><main id="top"></main><dialog aria-labelledby="modalTitle"></dialog><script src="app.js"></script></body>`))
+        writeFileSync(dir + id + '-' + index + '.html', html(name, title, siteBody(` data-page="${index}"`)))
       }
     }
     copyFileSync('previews/' + version + id + '.jpg', root + id + '.jpg')
