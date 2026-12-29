@@ -6,23 +6,41 @@ const projects = [
   ['learn','Разбор','Онлайн-школа','С чего начать подготовку к экзамену?', 'Решите задание по русскому языку и выберите время бесплатного урока.'],
 ]
 const get = id=> document.getElementById(id)
-function showProject(index) {
-  const [id,name,,title,description] = projects[index]
-  for(const [i,button] of [...get('projects').children].entries()) button.setAttribute('aria-pressed',index===i)
-  const image=document.querySelector('img')
-  image.src=id+'.jpg'
-  image.alt='Открыть сайт «'+name+'»'
-  get('open').href=get('go').href=id+'/index.html'
-  document.querySelector('h2').textContent=title
-  document.querySelector('p').textContent=description
-}
-projects.forEach(([id,name,industry],i)=>{
-  const button=document.createElement('button')
-  button.innerHTML=`<span>${name}</span><small>${industry}</small>`
-  button.onclick=()=>{
+const initial = Math.max(0, projects.findIndex(([id]) => '#'+id === location.hash))
+let selected
+const items = projects.map(([id,name,industry,title,description],i) => {
+  const button = document.createElement('button')
+  button.innerHTML = `<span>${name}</span><small>${industry}</small>`
+  button.onclick = () => {
+    if (selected === i) return
     showProject(i)
     location.replace(new URL('#'+id, location.href))
   }
   get('projects').append(button)
+
+  const image = new Image(1440,900)
+  image.alt = 'Открыть сайт «'+name+'»'
+  image.fetchPriority = i === initial ? 'high' : 'low'
+  image.src = id+'.jpg'
+  get('open').append(image)
+  // Prepare all five previews before the first switch, without blocking the controls.
+  image.decode().catch(() => {}).then(() => image.classList.add('ready'))
+
+  const copy = document.createElement('div')
+  copy.innerHTML = `<h2>${title}</h2><p>${description}</p>`
+  get('copy').append(copy)
+  return {button,image,copy}
 })
-showProject(Math.max(0,projects.findIndex(([id])=>'#'+id===location.hash)))
+
+function showProject(index) {
+  items.forEach(({button,image,copy},i) => {
+    button.setAttribute('aria-pressed', i === index)
+    image.setAttribute('aria-hidden', i !== index)
+    copy.setAttribute('aria-hidden', i !== index)
+    image.classList.toggle('outgoing', i === selected)
+  })
+  selected = index
+  items[index].image.fetchPriority = 'high'
+  get('open').href = get('go').href = projects[index][0]+'/index.html'
+}
+showProject(initial)

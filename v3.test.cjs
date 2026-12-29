@@ -7,6 +7,24 @@ async function checkMotion(browser, width) {
   p.setDefaultTimeout(5000)
   const errors = []
   p.on('pageerror', e => errors.push(e.message))
+  await p.goto(pathToFileURL('dist/index.html').href)
+  await p.waitForFunction(() => document.querySelectorAll('#open img.ready').length === 5)
+  await p.evaluate(() => document.fonts.ready)
+  const top = await p.locator('#go').evaluate(a => a.offsetTop)
+  await p.locator('#projects button').nth(1).click()
+  assert.deepEqual(await p.evaluate(() => [
+    document.querySelector('#open .outgoing').getAnimations().length,
+    document.querySelector('#copy [aria-hidden=false]').getAnimations().length
+  ]), [1,1])
+  await p.evaluate(() => {
+    const buttons = document.querySelectorAll('#projects button')
+    for (const i of [2,0,3,1]) buttons[i].click()
+  })
+  await p.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)))
+  assert.equal(await p.locator('#go').evaluate(a => a.offsetTop), top)
+  assert.deepEqual(await p.evaluate(() => Array.from(document.images)
+    .filter(img => getComputedStyle(img).opacity !== '0').map(img => img.getAttribute('src'))), ['steam.jpg'])
+  await p.getByRole('heading', {name:'Как разделить счёт на компанию?'}).waitFor()
   for (const [site,action] of Object.entries({
     forest:'calendar', steam:'gift', flowers:'cart', body:'quiz', learn:'quiz',
   })) {
@@ -122,7 +140,9 @@ async function checkMotion(browser, width) {
         assert.equal(await p.locator('#projects button').count(), 5)
         await click('#projects button:nth-child(3)')
         assert.equal(p.url(), url + '#flowers')
-        await p.locator('#open img').evaluate(img => img.decode())
+        await p.locator('#open img.ready[aria-hidden=false]').waitFor()
+        assert.equal(await p.getAttribute('#open img[aria-hidden=false]', 'src'), 'flowers.jpg')
+        assert.equal(await p.locator('.work').evaluate(el => el.getAnimations({subtree:true}).length), 0)
         for (const link of ['#go', '#open'])
           assert.equal(await p.locator(link).evaluate(a => a.href), pathToFileURL('dist/v3/flowers/index.html').href)
       }

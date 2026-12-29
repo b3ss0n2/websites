@@ -44,3 +44,20 @@ footer {padding:2vw 0;color:#50564e}
   #projects {justify-content:space-between;gap:0}
   button span {font-size:clamp(14px,4vw,18px)}
 }
+
+#open,#copy {display:grid;isolation:isolate}
+#open img,#copy > div {grid-area:1/1}
+#open img {opacity:0}
+#open img.ready[aria-hidden=false] {opacity:1}
+#open .outgoing {z-index:1;pointer-events:none}
+#copy [aria-hidden=true] {opacity:0;pointer-events:none;user-select:none}
+@media (prefers-reduced-motion:no-preference) {
+  #open .outgoing {transition:opacity .34s cubic-bezier(.33,0,.2,1)}
+  #copy [aria-hidden=true] {transition:opacity .11s ease-out}
+  #copy [aria-hidden=false] {animation:caption-in .32s ease-out}
+  @keyframes caption-in {
+    0% {opacity:0;transform:translateY(7px)}
+    25% {opacity:0}
+    100% {opacity:1;transform:translateY(0)}
+  }
+}
