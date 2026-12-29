@@ -108,6 +108,7 @@ if (detail) {
   $('.brand').href='index.html'
   view(houseIndex,true)
 }
+if (!detail) loadHeroPhoto()
 const frames = ['Вид с озера', 'Плёс', 'Крона', 'Чан у леса']
 const slides = ['hero', 1, 2, 3]
 let slide = 0, displayed = 0
@@ -123,21 +124,7 @@ actions.slide = async (n) => {
     return
   }
   if (next !== slide || next === displayed) return
-  const hero = $('.hero')
-  hero.querySelector('.outgoing')?.remove()
-  if (!reducedMotion.matches && hero.animate) {
-    const layer = document.createElement('div')
-    layer.className = 'outgoing'
-    layer.style.backgroundImage = getComputedStyle(hero).backgroundImage
-    hero.prepend(layer)
-    const fade = layer.animate([{opacity:1},{opacity:0}], {duration:420,easing:'ease-out'})
-    activeMotion.add(fade)
-    fade.onfinish = fade.oncancel = () => {
-      activeMotion.delete(fade)
-      layer.remove()
-    }
-  }
-  hero.style.setProperty('--image', 'url(' + slides[next] + '.webp)')
+  setHeroPhoto($('.hero'), image.src)
   displayed = next
   $('#counter').textContent = frames[slide]
 }

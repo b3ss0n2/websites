@@ -37,6 +37,8 @@ main.innerHTML = `<div class="hero">
 <footer id="contact"><div>Екатеринбург, Кедровый проезд, 7<br>Ежедневно с 10:00 до 22:00</div>
   <a href="#calculator">К бронированию</a>${demo}</footer>`
 
+loadHeroPhoto()
+
 actions.show = i=>{
   const [name,,,description] = rooms[i]
   pressChoice($('#roomList'),i)

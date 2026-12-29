@@ -15,6 +15,14 @@ const sites = {
   ],
 }
 const read = (p) => readFileSync(p, 'utf8')
+const thumbnails = JSON.parse(read('v3/thumbnails.json'))
+function thumbnailStyles(site) {
+  return Object.entries(thumbnails[site]).map(([file, url]) => {
+    const selector = site === 'gallery' ? `#open[data-preview="${file}"]`
+      : file === 'hero.webp' ? '.hero' : `img[src="${file}"]`
+    return `${selector}{--preview:url("${url}")}\n`
+  }).join('')
+}
 const html = (title, desc, body) =>
   `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — ${desc}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex"><link rel="icon" href="data:,">${body}</html>`
 mkdirSync('dist', { recursive: true })
@@ -58,6 +66,7 @@ for (const version of ['', 'v2/', 'v3/']) {
         if (file.endsWith('.webp')) copyFileSync(folder + '/' + file, dir + file)
     }
     const styles = third ? ['v3/shared.css', source + '/style.css'] : [id + '/style.css']
+    if (third) css += thumbnailStyles(id)
     if (version === 'v2/') styles.push('v2/' + id + '.css')
     writeFileSync(dir + 'style.css', css + read('base.css') + styles.map(read).join(''))
     const scripts = [id + '/data.js']
@@ -112,7 +121,7 @@ for (const version of ['', 'v2/', 'v3/']) {
 // Serve matching markup, styles and script in one cache entry on both gallery routes.
 const gallery = read('v3/index.html')
   .replace('<link rel="stylesheet" href="gallery.css">', () => `<style>
-${read('v3/gallery.css')}</style>`)
+${thumbnailStyles('gallery')}${read('v3/gallery.css')}</style>`)
   .replace('<script src="gallery.js" defer></script>', '')
   .replace('</body>', () => `<script>
 ${read('v3/gallery.js')}</script>

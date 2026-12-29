@@ -45,3 +45,43 @@ function finish(title, summary, mark) {
   $('#modalTitle').insertAdjacentHTML('afterbegin',
     '<svg class="confirmed" aria-hidden="true" viewBox="0 0 32 32"><path pathLength="1" d="'+mark+'"/></svg>')
 }
+
+// Capture also covers lazy photos and cards inserted after filtering.
+document.addEventListener('load', event => {
+  const img = event.target
+  if (!(img instanceof HTMLImageElement) || reducedMotion.matches) return
+  img.animate([{filter:'blur(6px)'}, {filter:'blur(0)'}], {duration:260, easing:'ease-out'})
+}, true)
+
+async function loadHeroPhoto() {
+  const hero = $('.hero')
+  hero.style.setProperty('--image', 'var(--preview, url(hero.webp))')
+  const image = new Image()
+  image.fetchPriority = 'high'
+  image.src = 'hero.webp'
+  try {
+    await image.decode()
+  } catch {
+    return // Keep the embedded thumbnail if the network fails.
+  }
+  // The visitor may already have switched to another slide.
+  if (!hero.dataset.photo) setHeroPhoto(hero, image.src)
+}
+
+function setHeroPhoto(hero, src) {
+  hero.dataset.photo = src
+  hero.querySelector('.outgoing')?.remove()
+  if (!reducedMotion.matches && hero.animate) {
+    const layer = document.createElement('div')
+    layer.className = 'outgoing'
+    layer.style.backgroundImage = getComputedStyle(hero).backgroundImage
+    hero.prepend(layer)
+    const fade = layer.animate([{opacity:1},{opacity:0}], {duration:420,easing:'ease-out'})
+    activeMotion.add(fade)
+    fade.onfinish = fade.oncancel = () => {
+      activeMotion.delete(fade)
+      layer.remove()
+    }
+  }
+  hero.style.setProperty('--image', `url("${src}")`)
+}

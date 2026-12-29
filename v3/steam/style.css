@@ -8,9 +8,9 @@
   --round: 2px;
 }
 
-.hero {display:flex;flex-direction:column;min-height:clamp(632px,92svh,990px);
+.hero {--image:url(hero.webp);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(632px,92svh,990px);
   background:linear-gradient(180deg,#100b08ae,transparent 28%,transparent 65%,#130d0bea),
-  linear-gradient(90deg,#10090091,transparent 74%),url(hero.webp) center/cover}
+  linear-gradient(90deg,#10090091,transparent 74%),var(--image) center/cover}
 header button:not(.menu),.times button,.package button {color:inherit;border:1px solid #e8bb9070;background:none}
 header button:not(.menu) {border-color:var(--accent);background:#170d07ac;padding-block:12px}
 .brand {font-size:42px;letter-spacing:.04em}
@@ -72,7 +72,7 @@ dialog {border:1px solid #936745;border-radius:4px}
 @media(max-width:680px){
   .brand {font-size:26px}
   .hero {min-height:clamp(555px,85svh,860px);background-position:0 0,0 0,66% center;
-    background-image:linear-gradient(#130b08bd,transparent 25%,#11090573 45%,#130d0bf2),linear-gradient(90deg,#11060352,transparent),url(hero.webp)}
+    background-image:linear-gradient(#130b08bd,transparent 25%,#11090573 45%,#130d0bf2),linear-gradient(90deg,#11060352,transparent),var(--image)}
   .intro {margin:auto 0 0;padding:56px var(--pad) 30px}
   h1 {font-size:11.5vw}
   .intro p {font-size:16px}

@@ -52,3 +52,6 @@ summary::marker {font-size:.75em}
   footer {padding-block:36px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+img[src$=".webp"]:not(.enlarged) {background:var(--preview,none) center/cover}
+.hero .outgoing {position:absolute;inset:0;z-index:-1;background-size:inherit;background-position:inherit}

@@ -24,7 +24,11 @@ const items = projects.map(([id,name,industry,title,description],i) => {
   image.src = id+'.jpg'
   get('open').append(image)
   // Prepare all five previews before the first switch, without blocking the controls.
-  image.decode().catch(() => {}).then(() => image.classList.add('ready'))
+  image.decode().catch(() => {}).then(() => {
+    if (!image.naturalWidth) return
+    image.classList.toggle('arriving', selected === i)
+    image.classList.add('ready')
+  })
 
   const copy = document.createElement('div')
   copy.innerHTML = `<h2>${title}</h2><p>${description}</p>`
@@ -37,9 +41,11 @@ function showProject(index) {
     button.setAttribute('aria-pressed', i === index)
     image.setAttribute('aria-hidden', i !== index)
     copy.setAttribute('aria-hidden', i !== index)
+    image.classList.remove('arriving')
     image.classList.toggle('outgoing', i === selected)
   })
   selected = index
+  get('open').dataset.preview = projects[index][0]+'.jpg'
   items[index].image.fetchPriority = 'high'
   get('open').href = get('go').href = projects[index][0]+'/index.html'
 }

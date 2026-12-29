@@ -2,6 +2,49 @@ const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
 
+async function checkPreviews(browser, width) {
+  const page = await browser.newPage({viewport:{width,height:844}, reducedMotion:'reduce'})
+  page.setDefaultTimeout(5000)
+  const targets = {
+    '':'#open', forest:'.hero', steam:'.hero', flowers:'.cover img', body:'.movement', learn:'#how img'
+  }
+  for (const [site, selector] of Object.entries(targets)) {
+    let release
+    const blocked = new Promise(resolve => { release = resolve })
+    const pattern = /\.(webp|jpg)$/
+    await page.route(pattern, async route => {
+      await blocked
+      await route.continue()
+    })
+    const file = site ? 'dist/v3/'+site+'/index.html' : 'dist/index.html'
+    await page.goto(pathToFileURL(file).href, { waitUntil:'domcontentloaded' })
+    const target = page.locator(selector)
+    await target.scrollIntoViewIfNeeded()
+    await page.evaluate(() => document.fonts.ready)
+    const background = () => target.evaluate(el => getComputedStyle(el).backgroundImage)
+    const preview = await background()
+    assert.match(preview, /data:image\/webp/, file)
+    const {width:w, height:h} = await target.boundingBox()
+    assert(w > 0 && h > 0)
+    if (!site) {
+      await page.locator('#projects button').nth(1).click()
+      assert.notEqual(await background(), preview)
+    }
+    release()
+    await page.waitForLoadState('load')
+    if (!site) await page.waitForSelector('#open img.ready[aria-hidden=false]')
+    else if (selector === '.hero') await page.waitForFunction(() =>
+      getComputedStyle(document.querySelector('.hero')).backgroundImage.includes('hero.webp'))
+    else await target.evaluate(img => img.decode())
+    const after = await target.boundingBox()
+    assert.equal(after.width, w)
+    assert.equal(after.height, h)
+    await page.unroute(pattern)
+  }
+  await page.close()
+  console.log(width,'delayed images OK')
+}
+
 async function checkMotion(browser, width) {
   const p = await browser.newPage({ viewport:{width, height:844}, reducedMotion:'no-preference' })
   p.setDefaultTimeout(5000)
@@ -98,6 +141,7 @@ async function checkMotion(browser, width) {
 ;(async () => {
   const browser = await chromium.launch()
   try {
+    for (const width of [390,1440]) await checkPreviews(browser,width)
     for (const width of [320, 390, 768, 1440]) {
       const p = await browser.newPage({
         viewport: {width, height:width === 320 ? 640 : 844},

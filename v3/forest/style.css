@@ -6,7 +6,6 @@
   background:linear-gradient(180deg,#0f1918a8,transparent 25%,transparent 60%,#08221baa),
     linear-gradient(90deg,#0b201ab5,transparent 68%),var(--image) 60% center/cover
 }
-.outgoing {position:absolute;inset:0;z-index:-1;background-size:inherit;background-position:inherit}
 .hero header {padding-inline:0;border-bottom:1px solid #fff5}
 .hero .menu {margin:0}
 .hero header button:not(.menu),.slides button {background:none;border:1px solid #fffa;color:white}
