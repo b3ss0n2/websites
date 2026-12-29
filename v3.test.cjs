@@ -157,6 +157,12 @@ async function checkMotion(browser, width) {
         await p.evaluate(() => document.fonts.ready)
         assert.deepEqual(errors, [], p.url()+errors.join(','))
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, p.url())
+        if (width < 740) {
+          assert.deepEqual(await p.evaluate(() => [
+            getComputedStyle(document.documentElement).overscrollBehaviorX,
+            getComputedStyle(document.body).touchAction
+          ]), ['none', 'pan-y pinch-zoom'], p.url())
+        }
         assert.equal(await p.locator('footer small').count(),1)
         assert.equal((await p.innerText('body')).split('Демо · Тестовые данные. Без отправки и оплаты.').length,2)
         assert(await p.evaluate(() => [...document.querySelectorAll('dialog[open]')].every(d => d.scrollWidth<=d.clientWidth+1)))
@@ -208,11 +214,8 @@ async function checkMotion(browser, width) {
       if (width < 740) {
         await p.fill('#departure-text','')
         await p.evaluate(() => window.scrollBy(100, 0))
-        assert.deepEqual(await p.evaluate(() => [
-          window.scrollX, document.documentElement.scrollWidth,
-          getComputedStyle(document.documentElement).overscrollBehaviorX,
-          getComputedStyle(document.querySelector('main')).touchAction
-        ]), [0, width, 'none', 'pan-y pinch-zoom'])
+        assert.equal(await p.evaluate(() => window.scrollX), 0)
+        await check()
         await p.fill('#arrival','2027-01-01')
         await p.fill('#departure','2027-01-08')
         const fields = p.locator('#search .date-text')

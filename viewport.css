@@ -1,0 +1,4 @@
+@media (max-width:980px), (any-pointer:coarse) {
+  html {overscroll-behavior-x:none}
+  body {overflow-x:clip;touch-action:pan-y pinch-zoom}
+}

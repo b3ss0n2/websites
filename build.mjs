@@ -16,6 +16,8 @@ const sites = {
   ],
 }
 const read = (p) => readFileSync(p, 'utf8')
+const viewport = read('viewport.css')
+const galleryStyles = viewport + read('v3/gallery.css')
 const thumbnails = JSON.parse(read('v3/thumbnails.json'))
 function thumbnailStyles(site) {
   return Object.entries(thumbnails[site]).map(([file, url]) => {
@@ -71,7 +73,7 @@ for (const version of ['', 'v2/', 'v3/']) {
     if (third) css += thumbnailStyles(id)
     if (version === 'v2/') styles.push('v2/' + id + '.css')
     if (hasDates) styles.push('date-fields.css')
-    css += read('base.css') + styles.map(read).join('')
+    css += viewport + read('base.css') + styles.map(read).join('')
     writeFileSync(dir + 'style.css', css)
     const scripts = [id + '/data.js']
     if (hasDates) scripts.push('date-fields.js')
@@ -101,7 +103,8 @@ for (const version of ['', 'v2/', 'v3/']) {
         copyFileSync('previews/' + version + file, root + file)
       }
     }
-    for (const file of ['gallery.css', 'gallery.js', 'changes.html', 'changes.css'])
+    writeFileSync(root + 'gallery.css', galleryStyles)
+    for (const file of ['gallery.js', 'changes.html', 'changes.css'])
       copyFileSync(version + file, root + file)
     continue
   }
@@ -110,7 +113,7 @@ for (const version of ['', 'v2/', 'v3/']) {
     html(
       'Пять историй',
       'Сайты для малого бизнеса',
-      `<style>${read('gallery.css')}</style><body><main><h1>${version ? 'Пять форматов для бизнеса' : 'Сайты для малого бизнеса'}</h1>
+      `<style>${viewport}${read('gallery.css')}</style><body><main><h1>${version ? 'Пять форматов для бизнеса' : 'Сайты для малого бизнеса'}</h1>
       <a style="margin:0 0 32px;text-decoration:underline;text-underline-offset:5px" href="${version ? '../original.html' : 'v2/index.html'}">${version ? 'К исходным сайтам' : 'Новые версии пяти сайтов'}</a>
       <section>${links}</section></main><footer><small>Демо · Тестовые данные. Без отправки и оплаты.</small></footer></body>`,
     ),
@@ -120,7 +123,7 @@ for (const version of ['', 'v2/', 'v3/']) {
 // Serve matching markup, styles and script in one cache entry on both gallery routes.
 const gallery = read('v3/index.html')
   .replace('<link rel="stylesheet" href="gallery.css">', () => `<style>
-${thumbnailStyles('gallery')}${read('v3/gallery.css')}</style>`)
+${thumbnailStyles('gallery')}${galleryStyles}</style>`)
   .replace('<script src="gallery.js" defer></script>', '')
   .replace('</body>', () => `<script>
 ${read('v3/gallery.js')}</script>
