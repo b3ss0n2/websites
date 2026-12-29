@@ -135,6 +135,8 @@ async function checkMotion(browser, width) {
         const url = pathToFileURL(file).href
         await p.goto(url)
         await check()
+        // A cached script from an older gallery must never run against new markup.
+        assert.equal(await p.locator('script[src],link[rel=stylesheet]').count(), 0)
         assert.equal(await p.title(), 'Сайты для малого бизнеса')
         assert.doesNotMatch(await p.innerText('body'), /V[123]|сравнить|версия/i)
         assert.equal(await p.locator('#projects button').count(), 5)

@@ -93,7 +93,7 @@ for (const version of ['', 'v2/', 'v3/']) {
         copyFileSync('previews/' + version + file, root + file)
       }
     }
-    for (const file of ['index.html', 'gallery.css', 'gallery.js', 'changes.html', 'changes.css'])
+    for (const file of ['gallery.css', 'gallery.js', 'changes.html', 'changes.css'])
       copyFileSync(version + file, root + file)
     continue
   }
@@ -109,5 +109,13 @@ for (const version of ['', 'v2/', 'v3/']) {
   )
 }
 
-// Keep existing site URLs while serving the current gallery at the portfolio root.
-writeFileSync('dist/index.html', read('v3/index.html').replace('<head>', '<head>\n  <base href="v3/">'))
+// Serve matching markup, styles and script in one cache entry on both gallery routes.
+const gallery = read('v3/index.html')
+  .replace('<link rel="stylesheet" href="gallery.css">', () => `<style>
+${read('v3/gallery.css')}</style>`)
+  .replace('<script src="gallery.js" defer></script>', '')
+  .replace('</body>', () => `<script>
+${read('v3/gallery.js')}</script>
+</body>`)
+writeFileSync('dist/v3/index.html', gallery)
+writeFileSync('dist/index.html', gallery.replace('<head>', '<head>\n  <base href="v3/">'))
