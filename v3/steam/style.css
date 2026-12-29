@@ -85,7 +85,7 @@ dialog {border:1px solid #936745;border-radius:4px}
   #roomList span {font-size:6vw}
   #calculator .extra {font-size:14px}
   #calculator button {padding-inline:10px}
-  #calculator input {padding:6px}
+  #calculator input {padding-block:6px;padding-left:6px}
   h2 {font-size:9.2vw}
   .times button {min-width:25%}
 }

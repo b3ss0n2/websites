@@ -19,8 +19,7 @@ function nextStay(from, nights, guests, limit) {
 }
 const firstStay = nextStay(Date.parse(date(1)), 2, 2, Date.parse(date(365)))
 const firstOffset = firstStay === null ? 1 : (firstStay - Date.parse(date())) / nightMs
-const field = (id, label, i) =>
-  `<label>${label}<input required type="date" id="${id}" min="${date()}" max="${date(365)}" value="${date(i)}"></label>`
+const field = (id, label, i) => dateField(id, label, date(i), date(), date(365))
 main.innerHTML = `<div class="hero">
 ${header(tree + 'Тихолесье', { houses: 'Домики', rest: 'Чем заняться', faq: 'Вопросы', contact: 'Как добраться' }, `<a href="#search" class="cta">Выбрать даты ${icons.diagonal}</a>`)}
 <div class="intro"><span><svg width="18" height="20" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 22S2 14 2 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="10" cy="9" r="3"/></svg> Урал · 60 км от Екатеринбурга</span>
@@ -143,8 +142,8 @@ function search(filtered) {
     const format = ms => day(new Date(ms).toISOString().slice(0, 10))
     suggestion = btn(`Показать дома на ${format(next)} — ${format(departure)}`, 'nextStay')
     actions.nextStay = () => {
-      start.valueAsNumber = next
-      end.valueAsNumber = departure
+      setDateValue(start, next)
+      setDateValue(end, departure)
       form.requestSubmit()
     }
   }
@@ -175,8 +174,8 @@ $('#weekends').innerHTML = weekendOffsets.map((n,i) => {
   return available ? btn(day(date(n)), 'weekend:'+i) : '<button disabled>'+day(date(n))+' · занято</button>'
 }).join('')
 actions.weekend = i => {
-  start.value = date(weekendOffsets[i])
-  end.value = date(weekendOffsets[i]+2)
+  setDateValue(start, date(weekendOffsets[i]))
+  setDateValue(end, date(weekendOffsets[i]+2))
   end.setCustomValidity('')
   $('#guests').selectedIndex = 1
   form.requestSubmit()
@@ -211,8 +210,8 @@ if (params.has('arrival')) {
   const departure = params.get('departure')
   if (arrival >= start.min && departure <= end.max && departure > arrival &&
       [arrival,departure].every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)))) {
-    start.value = arrival
-    end.value = departure
+    setDateValue(start, arrival)
+    setDateValue(end, departure)
   }
   $('#guests').selectedIndex = Number(params.get('guests'))
   if ($('#guests').selectedIndex < 0) $('#guests').selectedIndex = 1

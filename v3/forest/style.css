@@ -19,8 +19,8 @@ h1 {font-size:clamp(82px,8.35vw,158px);letter-spacing:-.047em;line-height:.93;ma
 .slides button {border-radius:50%;font-size:22px;padding:0;width:46px;height:46px}
 form {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.08fr;align-items:center;
   padding:16px;background:var(--paper);color:var(--ink);border-radius:12px}
-form label {padding:0 2vw}
-form label+label {border-left:1px solid #c7cbc0}
+form > :is(label,.date-field) {padding:0 2vw}
+form > * + :is(label,.date-field) {border-left:1px solid #c7cbc0}
 form input,form select {border:none;margin:0;padding:0;font-size:18px;min-height:36px;border-radius:0}
 form button {font-size:18px;min-height:72px}
 .inside header,footer,#contact {background:var(--ink);color:var(--paper)}
@@ -90,7 +90,7 @@ dialog #dates button.departure {box-shadow:inset 0 0 0 2px var(--ink);opacity:1}
 dialog #dates button:disabled {background:none}
 @media(max-width:980px){
   form input,form select{font-size:16px}
-  form label {padding:0 1vw}
+  form > :is(label,.date-field) {padding:0 1vw}
   #cards {grid-template-columns:1fr 1fr;gap:36px 22px}
 }
 @media(max-width:740px){
@@ -103,8 +103,8 @@ dialog #dates button:disabled {background:none}
   h1 {font-size:14vw}
   .intro p {max-width:27ch;margin-top:16px;font-size:16px;text-wrap:balance}
   form {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;padding:12px}
-  form label {padding:0 6px;font-size:13px}
-  form label:last-of-type {border:0}
+  form > :is(label,.date-field) {padding:0 6px;font-size:13px}
+  form > label:last-of-type {border:0}
   form input,form select {font-size:15px}
   form button {min-height:56px;padding:8px 2px;font-size:15px}
   #cards {grid-template-columns:1fr}
@@ -120,7 +120,7 @@ dialog #dates button:disabled {background:none}
   .brand {font-size:21px}
   .brand svg {width:19px}
   form {padding:8px}
-  form label {padding:0 3px}
+  form > :is(label,.date-field) {padding:0 3px}
   form input {font-size:13px}
   #dates small {font-size:10px}
 }

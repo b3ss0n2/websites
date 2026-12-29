@@ -66,10 +66,13 @@ for (const version of ['', 'v2/', 'v3/']) {
         if (file.endsWith('.webp')) copyFileSync(folder + '/' + file, dir + file)
     }
     const styles = third ? ['v3/shared.css', source + '/style.css'] : [id + '/style.css']
+    const hasDates = id === 'forest' || id === 'steam'
     if (third) css += thumbnailStyles(id)
     if (version === 'v2/') styles.push('v2/' + id + '.css')
+    if (hasDates) styles.push('date-fields.css')
     writeFileSync(dir + 'style.css', css + read('base.css') + styles.map(read).join(''))
     const scripts = [id + '/data.js']
+    if (hasDates) scripts.push('date-fields.js')
     if (third) scripts.push('v3/shared.js')
     scripts.push(version === 'v2/' ? 'v2/' + id + '.js' : source + '/app.js')
     writeFileSync(

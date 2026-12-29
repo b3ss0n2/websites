@@ -19,8 +19,7 @@ function nextStay(from, nights, guests, limit) {
 }
 const firstStay = nextStay(Date.parse(date(1)), 2, 2, Date.parse(date(365)))
 const firstOffset = firstStay === null ? 1 : (firstStay - Date.parse(date())) / nightMs
-const field = (id, label, i) =>
-  `<label>${label}<input required type="date" id="${id}" min="${date()}" max="${date(365)}" value="${date(i)}"></label>`
+const field = (id, label, i) => dateField(id, label, date(i), date(), date(365))
 
 const gallery = i => `<div class="gallery">
   <button class="zoom" data-do="zoom:${i}" aria-label="Увеличить фото дома «${houses[i][0]}»">
@@ -191,8 +190,8 @@ function search(filtered) {
     const format = ms => day(new Date(ms).toISOString().slice(0, 10))
     suggestion = btn(`Показать дома на ${format(next)} — ${format(departure)}`, 'nextStay')
     actions.nextStay = () => {
-      start.valueAsNumber = next
-      end.valueAsNumber = departure
+      setDateValue(start, next)
+      setDateValue(end, departure)
       form.requestSubmit()
     }
   }
@@ -223,8 +222,8 @@ $('#weekends').innerHTML = weekendOffsets.map((n,i) => {
   return available ? btn(day(date(n)), 'weekend:'+i) : '<button disabled>'+day(date(n))+' · занято</button>'
 }).join('')
 actions.weekend = i => {
-  start.value = date(weekendOffsets[i])
-  end.value = date(weekendOffsets[i]+2)
+  setDateValue(start, date(weekendOffsets[i]))
+  setDateValue(end, date(weekendOffsets[i]+2))
   end.setCustomValidity('')
   $('#guests').selectedIndex = 1
   form.requestSubmit()
@@ -302,8 +301,8 @@ actions.calendar = () => {
   }
   actions.arrival = ms=>{
     dialog.close()
-    start.valueAsNumber=ms
-    end.valueAsNumber=ms+nights*nightMs
+    setDateValue(start, ms)
+    setDateValue(end, ms+nights*nightMs)
     end.setCustomValidity('')
     form.requestSubmit()
   }
@@ -316,8 +315,8 @@ if (params.has('arrival')) {
   if (arrival >= start.min && departure <= end.max && departure > arrival &&
       [arrival,departure].every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) &&
         Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d)) {
-    start.value = arrival
-    end.value = departure
+    setDateValue(start, arrival)
+    setDateValue(end, departure)
   }
   const guestIndex = params.get('guests')
   if (/^[0-5]$/.test(guestIndex)) $('#guests').selectedIndex = Number(guestIndex)

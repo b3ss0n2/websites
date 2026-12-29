@@ -75,7 +75,7 @@ actions.reserve = (i, guests = 2, hours = durations[0], ritual) => {
       rooms.map((r) => r[0]),
       rooms[i][0],
     ) +
-      `<label>Дата<input type="date" id="when" min="${date(1)}" max="${date(90)}" value="${firstAvailable(i, hours)}" required></label>
+      `${dateField('when', 'Дата', firstAvailable(i, hours), date(1), date(90))}
 ${select(
    'count',
    'Гостей',
@@ -134,9 +134,9 @@ ${select(
       $('#room').focus()
     }
     actions.later = ()=>{
-      d.value=next
+      setDateValue(d, next)
       refresh()
-      d.focus()
+      $('#when-text').focus()
     }
     syncTime()
     const update = () => {
